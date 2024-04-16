@@ -130,7 +130,7 @@ const SignUp = () => {
                 <div className="login-content">
                     <h1 className="text-login">Sign Up</h1> {/* Chỉ cần thay đổi text từ Login thành Sign Up */}
                     <div className="form-group login-input">
-                        <inputQ
+                        <input
                             type="text"
                             className="form-control"
                             placeholder="Username"
