@@ -7,7 +7,6 @@ import SignUp from './Auth/SignUp';
 import PasswordReset from './Auth/PasswordReset.js';
 import ChangePassword from './Auth/ChangePassword.js';
 import { auth } from '../services/firebase-config.js';
-import Test from './Auth/Test.js';
 
 import { AuthProvider } from '../contex/AuthContext'
 import { useState, useEffect } from 'react'
