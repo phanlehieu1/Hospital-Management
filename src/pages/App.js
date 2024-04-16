@@ -16,6 +16,7 @@ import PrivateRoute from '../PrivateRoute'
 import AppointmentA from './Appointment/AppointmentA.js'
 import AppointmentB from './Appointment/AppointmentB.js'
 import HomePage from './HomePage/HomePage.js';
+import Navbar from '../Navbar.js';
 
 function App() {
   const [currentUser, setCurrentUser] = useState(null)
@@ -30,6 +31,7 @@ function App() {
   return (
     <Router>
       <AuthProvider value={{ currentUser, timeActive, setTimeActive }}>
+        {/* <Navbar /> */}
         <Switch>
           <Route exact path="/signin" component={SignIn} />
           <Route exact path="/signup" component={SignUp} />
@@ -38,6 +40,7 @@ function App() {
           {/* <Route exact path="/signin" component={Test} /> */}
           {/* <Route exact path='/verify-email' component={VerifyEmail} /> */}
           <Route exact path="/" component={HomePage} />
+          {/* <Route exact path="/" /> */}
           <PrivateRoute exact path='/appointmentA' component={AppointmentA} />
           <PrivateRoute exact path='/appointmentB' component={AppointmentB} />
           <PrivateRoute exact path='/profile' component={Profile} />

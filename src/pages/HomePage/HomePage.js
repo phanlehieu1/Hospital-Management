@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useHistory } from 'react-router-dom';
 import './HomePage.css'; // Importing CSS file
+// import './HomePage.scss'; // Importing SCSS file
 import logo from '../images/pngegg.png'; // Importing image
 import pickture1 from '../images/nurse-doctor-team-ready-work-day.jpg'; // Importing image
 import pickture2 from '../images/doctors-hands-holding-medical-care-objects.jpg'; // Importing image

@@ -1,0 +1,159 @@
+.home-page-container {
+    .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    header {
+        background: #5f0a87;
+        padding: 20px 0;
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            img {
+                width: 100px;
+            }
+
+            .menu-icon {
+                a {
+                    color: #ffffff;
+                    text-decoration: none;
+                    margin-right: 15px;
+
+                    &:hover {
+                        color: #a4508b;
+                    }
+                }
+
+                button {
+                    background: #fff;
+                    color: #5f0a87;
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 20px;
+                    cursor: pointer;
+
+                    &:hover {
+                        background-color: darken(#fff, 10%);
+                    }
+                }
+            }
+        }
+    }
+
+    .hero {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../images/nurse-doctor-team-ready-work-day.jpg');
+        color: #ffffff;
+        text-align: center;
+        padding: 100px 20px;
+
+
+        h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 20px;
+        }
+
+        button {
+            margin-top: 20px;
+            background: transparent;
+            border: 2px solid #fff;
+            color: #fff;
+            padding: 10px 30px;
+            border-radius: 20px;
+            cursor: pointer;
+
+            &:hover {
+                background: #fff;
+                color: #5f0a87;
+            }
+        }
+    }
+
+    .work-section-wrapper {
+        background: #a4508b;
+        padding: 50px 20px;
+        color: #fff;
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .work-section-info {
+            text-align: center;
+            margin-bottom: 20px;
+
+            img {
+                margin-bottom: 10px;
+            }
+
+            h2 {
+                margin-bottom: 5px;
+            }
+        }
+    }
+
+    .why-you-choose-us {
+        padding: 50px 20px;
+        display: flex;
+        align-items: center;
+
+        img {
+            width: 50%;
+        }
+
+        .why-you-choose-us-text {
+            width: 50%;
+            padding-left: 20px;
+        }
+    }
+
+    .about {
+        background: #5f0a87;
+        color: #fff;
+        padding: 50px 20px;
+
+        .about-text {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .about-image-doctor {
+            text-align: center;
+            margin-top: 20px;
+
+            img {
+                margin-bottom: 10px;
+            }
+
+            button {
+                background: #fff;
+                color: #5f0a87;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 20px;
+                cursor: pointer;
+
+                &:hover {
+                    background-color: darken(#fff, 10%);
+                }
+            }
+        }
+    }
+
+    footer {
+        background: #a4508b;
+        color: #fff;
+        text-align: center;
+        padding: 20px 0;
+    }
+}
