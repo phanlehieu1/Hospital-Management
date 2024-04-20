@@ -1,15 +1,16 @@
 import React, { useState } from 'react';
 import { auth } from '../../services/firebase-config';
-import { sendPasswordResetEmail, reauthenticateWithCredential, EmailAuthProvider, updatePassword } from "firebase/auth";
-import { toast } from 'react-toastify';
+import { reauthenticateWithCredential, EmailAuthProvider, updatePassword } from "firebase/auth";
+import { toast, ToastContainer } from 'react-toastify';
 import './ChangePassword.scss';
+
 const ChangePassword = () => {
     const [email, setEmail] = useState('');
     const [currentPassword, setCurrentPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
 
-    const handlePasswordChange = async (event) => {
+    const handleChangePassword = async (event) => {
         event.preventDefault();
         if (newPassword !== confirmPassword) {
             toast.error("New passwords do not match.");
@@ -18,12 +19,21 @@ const ChangePassword = () => {
 
         try {
             const user = auth.currentUser;
-            const credential = EmailAuthProvider.credential(email, currentPassword);
+            if (!user) {
+                toast.error("No user is signed in.");
+                return;
+            }
 
+            const credential = EmailAuthProvider.credential(email, currentPassword);
             await reauthenticateWithCredential(user, credential);
+            console.log("User re-authenticated successfully.");
+
             await updatePassword(user, newPassword);
+            console.log("Password updated successfully.");
             toast.success("Password has been changed successfully.");
         } catch (error) {
+            alert("Failed to change password: " + error.message);
+            console.error("Failed to change password: ", error);
             toast.error(`Failed to change password: ${error.message}`);
         }
     };
@@ -31,6 +41,7 @@ const ChangePassword = () => {
     return (
         <div className="change-password-background">
             <div className="change-password-container">
+                <ToastContainer position="top-center" autoClose={5000} />
                 <div className="change-password-content row">
                     <div className="col-12 text-change-password">Change Password</div>
                     <div className="col-12 form-group change-password-input">
@@ -74,7 +85,7 @@ const ChangePassword = () => {
                         />
                     </div>
                     <div className="col-12">
-                        <button class="button-change-password" onClick={() => { this.handleChangePassword() }}>Change</button>
+                        <button className="button-change-password" onClick={handleChangePassword}>Change</button>
                     </div>
                 </div>
             </div>

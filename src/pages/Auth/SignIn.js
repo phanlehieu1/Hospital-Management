@@ -2,21 +2,16 @@
 import React, { useState } from 'react';
 import { connect } from 'react-redux';
 import { push } from "connected-react-router";
-
-
-import { auth } from '../../services/firebase-config'; // Đường dẫn tới file cấu hình Firebase
-import { db } from '../../services/firebase-config';
+import { useNavigate } from 'react-router-dom';
+import { auth, db } from '../../services/firebase-config';
 //đăng nhập và gửi email reset password
 import { signInWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth"; //Đăng nhập và quên pass
 
 //Lấy thông tin user từ filestore
 import { getFirestore, getDoc, doc } from "firebase/firestore";
 
-
-// import * as actions from "../store/actions";
-// import * as actions from "../../store/actions";
 import './SignIn.scss';
-import { FormattedMessage } from 'react-intl';
+
 
 import { Link } from 'react-router-dom';
 
@@ -35,23 +30,35 @@ const SignIn = () => {
     const handleSignIn = async () => {
         try {
             const userCredential = await signInWithEmailAndPassword(auth, username, password);
-            const userId = userCredential.user.uid;
-            //Lấy thông in vai trò từ Firestore
-            const userDocRef = doc(db, "users", userId);
-            const userDoc = await getDoc(userDocRef);
+            const userID = userCredential.user.uid;
+            const roles = ['admin', 'patients', 'doctors'];
 
-            const userData = userDoc.data();
-            if (userDoc.exists()) {
-                const userData = userDoc.data();
-                if (userData.role === 'admin') {
-                    alert('Admin logged in successfully');
-                    // dispatch(push('/manage-device'));
-                } else {
-                    alert('User logged in successfully');
-                    // dispatch(push('/user-home'));
+            const roleChecks = roles.map(role => {
+                const userRef = doc(db, role, userID);
+                return getDoc(userRef).then(userSnap => ({ role, exists: userSnap.exists() }));
+            });
+
+            const results = await Promise.all(roleChecks);
+            const foundRole = results.find(result => result.exists);
+
+            if (foundRole) {
+                alert(`Logged in successfully as ${foundRole.role}`);
+                // Dựa vào role, chuyển hướng đến trang tương ứng
+                switch (foundRole.role) {
+                    case 'admin':
+                        // chuyển hướng đến trang admin
+                        break;
+                    case 'patients':
+                        // chuyển hướng đến trang patients
+                        break;
+                    case 'doctors':
+                        // chuyển hướng đến trang doctors
+                        break;
+                    default:
+                    // chuyển hướng đến trang chủ hoặc trang mặc định
                 }
             } else {
-                alert("User does not exist");
+                alert("User role not found");
             }
         } catch (error) {
             console.error("Error logging in: ", error);

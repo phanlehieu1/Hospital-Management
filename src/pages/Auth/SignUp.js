@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { auth, db } from '../../services/firebase-config'; // Đảm bảo đường dẫn đúng
 import './SignIn.scss';
-import { createUserWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
-import { doc, setDoc } from "firebase/firestore";
+import { PhoneAuthCredential, createUserWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
+import { collection, doc, setDoc } from "firebase/firestore";
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { FirebaseError } from 'firebase/app';
@@ -91,22 +91,33 @@ const SignUp = () => {
                 // Sử dụng Firebase Auth để tạo tài khoản mới
                 const userCredential = await createUserWithEmailAndPassword(auth, username, password);
                 console.log("User created: ", userCredential.user);
-                // const firstname = "Test";
-                // const lastname = "Thu thoi";
-                // Tùy chọn: Lưu thông tin người dùng vào Firestore
-                // const docRef = await addDoc(collection(db, "Accounts"), {
-                //     username: username,
-                //     // Bạn có thể thêm thêm thông tin tại đây
-                //     firstname: firstname,
-                //     lastname: lastname,
-                // });
-                // console.log("Document written with ID: ", docRef.id);
-                const userRef = doc(db, "users", userCredential.user.uid); // Lấy uid làm ID document
-                await setDoc(userRef, {
-                    username: username,
-                    role: 'user', // Thêm vai trò người dùng
-                    // Bạn có thể thêm thêm thông tin tại đây
+
+                // Lấy UID của người dùng vừa được tạo
+                const userId = userCredential.user.uid;
+
+
+                // Tạo tài khoản bệnh nhân trong collection 'patients'
+                const patientsRef = doc(db, "patients", userId);
+                await setDoc(patientsRef, {
+                    email: username,
+                    patientID: '',
+                    firstName: '',
+                    lastName: '',
+                    dateOfBirth: '',
+                    gender: '',
+                    address: '',
+                    phone: '',
+                    InsuranceID: '',
+                    // Thêm thông tin chi tiết của bệnh nhân như tiền sử bệnh, lịch sử khám chữa, v.v.
                 });
+
+                // // Tạo tài khoản bác sĩ trong collection 'doctors'
+                // const doctorsRef = doc(db, "doctors", userId);
+                // await setDoc(doctorsRef, {
+                //     username: username,
+                //     // Thêm thông tin chi tiết của bác sĩ, v.v.
+                // });
+
                 alert('User added successfully');
 
             } catch (error) {
