@@ -99,81 +99,83 @@ function ManageDevice() {
   };
 
   return (
-    <div className="container">
-      <h1>Quản Lý Thiết Bị Bệnh Viện</h1>
-      <input
-        type="text"
-        placeholder="Tìm kiếm thiết bị"
-        value={searchTerm}
-        onChange={handleSearchChange}
-      />
-      <button onClick={handleSearch}>Tìm Kiếm</button>
-      <button onClick={() => setShowDeviceForm(true)}>Thêm Thiết Bị</button>
-      {showDeviceForm && (
-        <div className="modal">
-          <div className="modal-content">
-            <form onSubmit={handleFormSubmit} className="device-form">
-              <input
-                name="deviceName"
-                placeholder="Tên thiết bị"
-                value={deviceInfo.deviceName}
-                onChange={handleInputChange}
-              />
-              <input
-                name="deviceType"
-                placeholder="Loại thiết bị"
-                value={deviceInfo.deviceType}
-                onChange={handleInputChange}
-              />
-              <input
-                name="deviceID"
-                placeholder="Số hiệu thiết bị"
-                value={deviceInfo.deviceID}
-                onChange={handleInputChange}
-              />
-              <input
-                name="deviceStatus"
-                placeholder="Trạng thái thiết bị"
-                value={deviceInfo.deviceStatus}
-                onChange={handleInputChange}
-              />
-              <input
-                type="date"
-                name="manufactureDate"
-                value={deviceInfo.manufactureDate}
-                onChange={handleInputChange}
-              />
-              <button type="submit">Lưu Thiết Bị</button>
-            </form>
-            <span className="close" onClick={handleCloseForm}>
-              &times;
-            </span>
+    <div className="device-background">
+      <div className="container">
+        <h1>Quản Lý Thiết Bị Bệnh Viện</h1>
+        <input
+          type="text"
+          placeholder="Tìm kiếm thiết bị"
+          value={searchTerm}
+          onChange={handleSearchChange}
+        />
+        <button onClick={handleSearch}>Tìm Kiếm</button>
+        <button onClick={() => setShowDeviceForm(true)}>Thêm Thiết Bị</button>
+        {showDeviceForm && (
+          <div className="modal">
+            <div className="modal-content">
+              <form onSubmit={handleFormSubmit} className="device-form">
+                <input
+                  name="deviceName"
+                  placeholder="Tên thiết bị"
+                  value={deviceInfo.deviceName}
+                  onChange={handleInputChange}
+                />
+                <input
+                  name="deviceType"
+                  placeholder="Loại thiết bị"
+                  value={deviceInfo.deviceType}
+                  onChange={handleInputChange}
+                />
+                <input
+                  name="deviceID"
+                  placeholder="Số hiệu thiết bị"
+                  value={deviceInfo.deviceID}
+                  onChange={handleInputChange}
+                />
+                <input
+                  name="deviceStatus"
+                  placeholder="Trạng thái thiết bị"
+                  value={deviceInfo.deviceStatus}
+                  onChange={handleInputChange}
+                />
+                <input
+                  type="date"
+                  name="manufactureDate"
+                  value={deviceInfo.manufactureDate}
+                  onChange={handleInputChange}
+                />
+                <button type="submit">Lưu Thiết Bị</button>
+              </form>
+              <span className="close" onClick={handleCloseForm}>
+                &times;
+              </span>
+            </div>
           </div>
+        )}
+        <div className="device-list">
+          {filteredDevices.map((device) => (
+            <div key={device.id} className="device-item">
+              <div className="device-details">
+                <h2>{device.deviceName}</h2>
+                <p>Loại: {device.deviceType}</p>
+                <p>Số hiệu: {device.deviceID}</p>
+                <p>Trạng thái: {device.deviceStatus}</p>
+                <p>Ngày sản xuất: {device.manufactureDate}</p>
+              </div>
+              <div className="button-device">
+                <button
+                  onClick={() => {
+                    setDeviceInfo(device);
+                    setShowDeviceForm(true);
+                  }}
+                >
+                  Chỉnh Sửa
+                </button>
+                <button onClick={() => handleDeleteDevice(device.id)}>Xóa</button>
+              </div>
+            </div>
+          ))}
         </div>
-      )}
-      <div className="device-list">
-        {filteredDevices.map((device) => (
-          <div key={device.id} className="device-item">
-            <div className="device-details">
-              <h2>{device.deviceName}</h2>
-              <p>Loại: {device.deviceType}</p>
-              <p>Số hiệu: {device.deviceID}</p>
-              <p>Trạng thái: {device.deviceStatus}</p>
-              <p>Ngày sản xuất: {device.manufactureDate}</p>
-            </div>
-            <div className="button-device">
-              <button
-                onClick={() => {
-                  setDeviceInfo(device);
-                  setShowDeviceForm(true);
-                }}
-              >
-                Chỉnh Sửa
-              </button>
-              <button onClick={() => handleDeleteDevice(device.id)}>Xóa</button>
-            </div>
-          </div>
-        ))}
       </div>
     </div>
   );
