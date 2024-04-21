@@ -1,70 +1,82 @@
-# Getting Started with Create React App
+# Hospital Management Web Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A hospital management web application built with **React** and **Firebase** (Authentication & Cloud Firestore) as a university course project (April 2024).
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **User Authentication**: Account registration (`/signup`), sign-in (`/signin`), password reset via email (`/password-reset`), in-app password change (`/change-password`), and protected routes powered by Firebase Auth and React Context.
+- **Patient Profile**: Displays authenticated patient details from Cloud Firestore and supports sign-out (`/profile`).
+- **Appointment Scheduling**:
+  - Book doctor appointments with date/time conflict validation (`/appointmentA`).
+  - View and cancel existing appointments synchronized across `patient` and `doctor` Firestore collections (`/appointmentB`).
+- **Medical Device & Drug Management**: Search, add, edit, and delete medical device and inventory records stored in Firestore (`/device-manager`, `src/pages/Devices`, `src/pages/Drug`).
+- **Landing Page**: Overview page introducing hospital services and staff (`/`).
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Frontend**: React 17 (Create React App), React Router v5, Sass / CSS
+- **Backend Services**: Firebase v9 (Firebase Authentication, Cloud Firestore, Firebase Analytics)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Project Structure
 
-### `npm test`
+```text
+src/
+├── contex/              # AuthContext and AppointmentContext providers
+├── pages/
+│   ├── Appointment/     # Appointment booking and management pages
+│   ├── Auth/            # SignIn, SignUp, PasswordReset, ChangePassword
+│   ├── Devices/         # Medical device management (ManageDevice)
+│   ├── Drug/            # Drug/equipment inventory CRUD module
+│   ├── HomePage/        # Public landing page
+│   ├── Profile/         # Authenticated user profile page
+│   ├── images/          # Static image assets
+│   └── App.js           # Route definitions and auth state listener
+├── services/
+│   └── firebase-config.js  # Environment-based Firebase initialization
+├── Navbar.js
+└── PrivateRoute.js
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting Started
 
-### `npm run build`
+### Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js (v16+ recommended) and npm
+- A Firebase project with **Email/Password Authentication** and **Cloud Firestore** enabled
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Local Setup
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Clone the repository and install dependencies:
+   ```bash
+   git clone https://github.com/phanlehieu1/Hospital-Management.git
+   cd Hospital-Management
+   npm install
+   ```
 
-### `npm run eject`
+2. Create a local `.env` file from the template:
+   ```bash
+   cp .env.example .env
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. Fill in your Firebase web app credentials in `.env`:
+   ```env
+   REACT_APP_FIREBASE_API_KEY=...
+   REACT_APP_FIREBASE_AUTH_DOMAIN=...
+   REACT_APP_FIREBASE_PROJECT_ID=...
+   REACT_APP_FIREBASE_STORAGE_BUCKET=...
+   REACT_APP_FIREBASE_MESSAGING_SENDER_ID=...
+   REACT_APP_FIREBASE_APP_ID=...
+   REACT_APP_FIREBASE_MEASUREMENT_ID=...
+   ```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. Start the development server:
+   ```bash
+   npm start
+   ```
+   The app will be available at `http://localhost:3000`.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Production Build
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+npm run build
+```
