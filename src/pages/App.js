@@ -19,7 +19,7 @@ import AppointmentB from './Appointment/AppointmentB.js'
 import HomePage from './HomePage/HomePage.js';
 import Navbar from '../Navbar.js';
 
-import Drug from './Drug/Drug.js';
+import ManageDevice from './Devices/ManageDevice.js';
 function App() {
   const [currentUser, setCurrentUser] = useState(null)
   const [timeActive, setTimeActive] = useState(false)
@@ -39,7 +39,7 @@ function App() {
           <Route exact path="/signup" component={SignUp} />
           <Route exact path="/password-reset" component={PasswordReset} />
           <Route exact path="/change-password" component={ChangePassword} />
-          <Route exact path="/drug" component={Drug} />
+          <Route exact path="/device-manager" component={ManageDevice} />
           <Route exact path="/" component={HomePage} />
           {/* <Route exact path="/" /> */}
           <PrivateRoute exact path='/appointmentA' component={AppointmentA} />
